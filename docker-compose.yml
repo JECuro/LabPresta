@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: labpresta-db
+    environment:
+      POSTGRES_DB: labpresta
+      POSTGRES_USER: labpresta_user
+      POSTGRES_PASSWORD: labpresta_pass
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./back
+    container_name: labpresta-back
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/labpresta
+      SPRING_DATASOURCE_USERNAME: labpresta_user
+      SPRING_DATASOURCE_PASSWORD: labpresta_pass
+    ports:
+      - '8080:8080'
+    depends_on:
+      - db
+
+  frontend:
+    build: ./front
+    container_name: labpresta-front
+    ports:
+      - '4200:80'
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
