@@ -2,6 +2,7 @@
 back/target/
 back/.mvn/wrapper/maven-wrapper.jar
 back/*.log
+back/logs/
 back/.env
 
 # ===== FRONTEND =====
