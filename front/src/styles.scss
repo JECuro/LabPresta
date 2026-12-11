@@ -1,1 +1,40 @@
-html, body { height: 100%; margin: 0; font-family: Roboto, sans-serif; }
+html, body { height: 100%; margin: 0; font-family: Roboto, 'Helvetica Neue', sans-serif; background: #f4f5f9; }
+
+/* Estructura común de las páginas */
+.pagina { padding: 24px; max-width: 1200px; margin: 0 auto; box-sizing: border-box; }
+.pagina-titulo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.pagina-titulo h1 { margin: 0; font-size: 1.6rem; font-weight: 500; }
+.pagina-titulo p { margin: 2px 0 0; color: rgba(0, 0, 0, .6); }
+.pagina-titulo .espaciador { flex: 1; }
+
+.tarjeta { margin-bottom: 20px; }
+.tarjeta mat-card-header { margin-bottom: 8px; }
+
+/* Formularios en línea */
+.form-fila { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: flex-start; }
+.form-fila mat-form-field { flex: 1 1 200px; }
+.form-acciones { display: flex; gap: 8px; justify-content: flex-end; }
+
+.buscador { width: 100%; max-width: 420px; }
+
+/* Tablas */
+.tabla-contenedor { overflow-x: auto; }
+table.mat-mdc-table { width: 100%; }
+tr.fila-inactiva td { color: rgba(0, 0, 0, .38); }
+tr.fila-vencida td { background: #fff4f4; }
+tr.fila-seleccionada td { background: #e8eaf6; }
+.sin-datos { padding: 24px; text-align: center; color: rgba(0, 0, 0, .54); }
+.acciones-celda { white-space: nowrap; text-align: right; }
+
+/* Etiquetas de estado */
+.estado { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .78rem; font-weight: 500; letter-spacing: .3px; }
+.estado-ACTIVO { background: #e3f2fd; color: #1565c0; }
+.estado-BAJA { background: #eeeeee; color: #616161; }
+.estado-VENCIDO { background: #ffebee; color: #c62828; }
+.estado-DEVUELTO { background: #e8f5e9; color: #2e7d32; }
+.stock-agotado { color: #c62828; font-weight: 500; }
+.texto-secundario { color: rgba(0, 0, 0, .6); font-size: .85rem; }
+
+/* Notificaciones */
+.mat-mdc-snack-bar-container.snack-exito { --mdc-snackbar-container-color: #2e7d32; --mat-snack-bar-button-color: #fff; }
+.mat-mdc-snack-bar-container.snack-error { --mdc-snackbar-container-color: #c62828; --mat-snack-bar-button-color: #fff; }

@@ -1,16 +1,26 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 
+export type EstadoEquipo = 'ACTIVO' | 'BAJA';
+
 export interface Equipo {
-  id?: number;
+  id: number;
   codigo: string;
   nombre: string;
   categoria: string;
   stockTotal: number;
-  stockDisponible?: number;
-  estado?: 'ACTIVO' | 'BAJA';
+  stockDisponible: number;
+  estado: EstadoEquipo;
+}
+
+/** Datos que se envían al registrar o editar (el stock disponible y el estado los calcula el backend). */
+export interface EquipoForm {
+  codigo: string;
+  nombre: string;
+  categoria: string;
+  stockTotal: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -20,18 +30,19 @@ export class EquipoService {
   constructor(private http: HttpClient) {}
 
   listar(q?: string): Observable<Equipo[]> {
-    return this.http.get<Equipo[]>(this.url, { params: q ? { q } : {} });
+    const params = q?.trim() ? new HttpParams().set('q', q.trim()) : undefined;
+    return this.http.get<Equipo[]>(this.url, { params });
   }
 
-  registrar(equipo: Equipo): Observable<Equipo> {
+  registrar(equipo: EquipoForm): Observable<Equipo> {
     return this.http.post<Equipo>(this.url, equipo);
   }
 
-  editar(id: number, equipo: Equipo): Observable<Equipo> {
+  editar(id: number, equipo: EquipoForm): Observable<Equipo> {
     return this.http.put<Equipo>(`${this.url}/${id}`, equipo);
   }
 
-  darDeBaja(id: number): Observable<void> {
-    return this.http.patch<void>(`${this.url}/${id}/baja`, {});
+  darDeBaja(id: number): Observable<Equipo> {
+    return this.http.patch<Equipo>(`${this.url}/${id}/baja`, {});
   }
 }

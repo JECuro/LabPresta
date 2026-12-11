@@ -1,16 +1,20 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { Equipo } from './equipo.service';
+import type { Estudiante } from './estudiante.service';
+
+export type EstadoPrestamo = 'ACTIVO' | 'DEVUELTO' | 'VENCIDO';
 
 export interface Prestamo {
-  id?: number;
-  estudiante: { id: number; nombres: string; apellidos: string; codigo: string };
-  equipo: { id: number; nombre: string; codigo: string };
+  id: number;
+  estudiante: Estudiante;
+  equipo: Equipo;
   fechaPrestamo: string;
   fechaLimite: string;
-  fechaDevolucion?: string;
-  estado: 'ACTIVO' | 'DEVUELTO' | 'VENCIDO';
+  fechaDevolucion: string | null;
+  estado: EstadoPrestamo;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -19,8 +23,9 @@ export class PrestamoService {
 
   constructor(private http: HttpClient) {}
 
-  listar(estado?: string): Observable<Prestamo[]> {
-    return this.http.get<Prestamo[]>(this.url, { params: estado ? { estado } : {} });
+  listar(estado?: EstadoPrestamo): Observable<Prestamo[]> {
+    const params = estado ? new HttpParams().set('estado', estado) : undefined;
+    return this.http.get<Prestamo[]>(this.url, { params });
   }
 
   registrar(estudianteId: number, equipoId: number): Observable<Prestamo> {

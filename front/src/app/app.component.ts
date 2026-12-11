@@ -12,18 +12,20 @@ import { MatIconModule } from '@angular/material/icon';
   imports: [RouterOutlet, RouterLink, RouterLinkActive,
             MatToolbarModule, MatButtonModule, MatSidenavModule, MatListModule, MatIconModule],
   template: `
-    <mat-toolbar color="primary">
+    <mat-toolbar color="primary" class="barra">
       <mat-icon>science</mat-icon>
-      <span style="margin-left:8px">LabPresta</span>
+      <span class="marca">LabPresta</span>
+      <span class="subtitulo">Laboratorio IST Horizonte</span>
     </mat-toolbar>
-
-    <mat-sidenav-container style="height: calc(100vh - 64px)">
-      <mat-sidenav mode="side" opened style="width:200px">
+    <mat-sidenav-container class="contenedor">
+      <mat-sidenav mode="side" opened class="menu">
         <mat-nav-list>
-          <a mat-list-item routerLink="/panel"       routerLinkActive="active"><mat-icon>dashboard</mat-icon> Panel</a>
-          <a mat-list-item routerLink="/equipos"     routerLinkActive="active"><mat-icon>devices</mat-icon> Equipos</a>
-          <a mat-list-item routerLink="/estudiantes" routerLinkActive="active"><mat-icon>people</mat-icon> Estudiantes</a>
-          <a mat-list-item routerLink="/prestamos"   routerLinkActive="active"><mat-icon>assignment</mat-icon> Préstamos</a>
+          @for (item of menu; track item.ruta) {
+            <a mat-list-item [routerLink]="item.ruta" routerLinkActive #rla="routerLinkActive" [activated]="rla.isActive">
+              <mat-icon matListItemIcon>{{ item.icono }}</mat-icon>
+              <span matListItemTitle>{{ item.texto }}</span>
+            </a>
+          }
         </mat-nav-list>
       </mat-sidenav>
       <mat-sidenav-content>
@@ -31,6 +33,19 @@ import { MatIconModule } from '@angular/material/icon';
       </mat-sidenav-content>
     </mat-sidenav-container>
   `,
-  styles: [`a.active { background: rgba(0,0,0,.1); }`]
+  styles: [`
+    .barra { position: relative; z-index: 2; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+    .marca { margin-left: 8px; font-weight: 500; }
+    .subtitulo { margin-left: 16px; font-size: .9rem; opacity: .8; }
+    .contenedor { height: calc(100vh - 64px); }
+    .menu { width: 220px; border-right: 1px solid rgba(0,0,0,.08); }
+  `]
 })
-export class AppComponent {}
+export class AppComponent {
+  menu = [
+    { ruta: '/panel', icono: 'dashboard', texto: 'Panel' },
+    { ruta: '/equipos', icono: 'devices', texto: 'Equipos' },
+    { ruta: '/estudiantes', icono: 'people', texto: 'Estudiantes' },
+    { ruta: '/prestamos', icono: 'assignment', texto: 'Préstamos' }
+  ];
+}
